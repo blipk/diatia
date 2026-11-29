@@ -12,6 +12,7 @@ unlimited.
 - [Before you start](#before-you-start)
 - [Option A: deploy from your computer](#option-a-deploy-from-your-computer)
 - [Option B: deploy on each Git push](#option-b-deploy-on-each-git-push)
+- [Change the workers.dev subdomain](#change-the-workersdev-subdomain)
 - [Use your own domain](#use-your-own-domain)
 - [Change the headers](#change-the-headers)
 - [Notes about the installation](#notes-about-the-installation)
@@ -66,6 +67,18 @@ Use this option first, and when the project is not in a Git repository.
    pnpm exec wrangler login
    ```
 
+   Wrangler waits for the browser at `http://localhost:8976` for 2 minutes
+   only. If the browser shows "connection refused" after you authorize
+   (the wait ended, or the browser and Wrangler use different addresses for
+   `localhost`), log in with a device code. This needs no local callback:
+
+   ```sh
+   pnpm exec wrangler login --device
+   ```
+
+   Wrangler shows a URL and a code. Open the URL, type the code, and
+   authorize. Then check the login with `pnpm exec wrangler whoami`.
+
    To deploy from a script or a CI job instead, do not log in. Set these
    environment variables:
    - `CLOUDFLARE_API_TOKEN`: make a token in the dashboard (My Profile →
@@ -98,8 +111,14 @@ push to the production branch. The project folder must be in a Git
 repository on GitHub or GitLab. Now it is not a Git repository, so do this
 first:
 
+Each Git commit records the author email, and a push publishes it with the
+repository. To keep your email private, set a no-reply address before the
+first commit (GitHub shows yours in **Settings → Emails**, with **Keep my
+email addresses private** on):
+
 ```sh
 git init
+git config user.email "<your no-reply address>"
 git add .
 git commit -m "Initial commit"
 # Make an empty repository on GitHub or GitLab, then:
@@ -137,6 +156,60 @@ You do not need build variables:
 
 A push to another branch uploads a version that gets no traffic and makes a
 preview URL for it.
+
+## Change the workers.dev subdomain
+
+Cloudflare can make the account subdomain from the account email, so the
+site URL can show your email name. The subdomain is public: it is in the
+site URL and in the preview (version) URLs. To change it:
+
+1. In the dashboard, open **Build → Compute → Workers & Pages** (the
+   overview page with the list of Workers).
+2. Find the **Account details** panel. It is on the right side; in a narrow
+   window it is below the list, so scroll down.
+3. Select the pencil icon (✎) next to **Subdomain**.
+4. Type a neutral name that does not identify you, for example
+   `diatia-app`, and confirm.
+
+If the panel has no pencil, use the API. You need an API token with the
+**Workers Scripts Write** permission (the **Edit Cloudflare Workers**
+template has it) and your account ID (`pnpm exec wrangler whoami` shows
+it):
+
+```sh
+curl -X PUT \
+  "https://api.cloudflare.com/client/v4/accounts/<account ID>/workers/subdomain" \
+  -H "Authorization: Bearer <API token>" \
+  -H "Content-Type: application/json" \
+  --data '{"subdomain":"diatia-app"}'
+```
+
+If the dashboard and the API both refuse the change (for example error
+10036, "Account already has an associated subdomain"), ask Cloudflare
+support to change it.
+
+The site URL becomes `https://diatia.<new-name>.workers.dev`. All Workers of
+the account use the new subdomain, and links to the old URL stop working.
+The change can take some minutes. Until Cloudflare issues the TLS
+certificate for the new subdomain, the browser shows
+`ERR_SSL_VERSION_OR_CIPHER_MISMATCH` (the TLS handshake fails, but DNS
+works). Wait, then open the URL in a new tab. If the site does not open at
+the new URL after that, deploy again with `pnpm deploy:cf`. A new subdomain stops new
+exposure of the old name, but outside services (for example certificate
+logs, search engines and browser histories) can keep records of a URL that
+was public.
+
+To have no `workers.dev` URL at all, use your own domain (see below), then
+add these keys to `wrangler.jsonc` and deploy again:
+
+```jsonc
+"workers_dev": false,   // no https://diatia.<subdomain>.workers.dev
+"preview_urls": false   // no version URLs (they always use workers.dev)
+```
+
+Set both keys explicitly: when a key is not in the file, Wrangler does not
+change the current setting. With `"preview_urls": false`,
+`pnpm deploy:cf:preview` uploads versions without a preview URL.
 
 ## Use your own domain
 

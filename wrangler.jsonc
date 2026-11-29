@@ -22,4 +22,9 @@
     // To use your own domain, add it in the dashboard (Settings → Domains &
     // Routes), or add here:
     // "routes": [ { "pattern": "diet.example.com", "custom_domain": true } ]
+    //
+    // With your own domain, you can turn off the workers.dev URLs, which
+    // show the account subdomain. Set both keys explicitly:
+    // "workers_dev": false,
+    // "preview_urls": false
 }
