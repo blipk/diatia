@@ -6,6 +6,8 @@ Diatia asks it again with common foods of today, current prices and modern
 recommended intakes. Change the targets, the foods, the limits or the
 region, and you see the new least-cost diet immediately.
 
+![Diatia with the United States data set and the US DRI targets for a man: the food filters at the top, the cost of $5.89 a day, the diet table with the amount, limit, cost and price of each food, and the foods that the diet nearly chose.](docs/images/diatia-light.png)
+
 ## Contents
 
 - [What you can do](#what-you-can-do)
