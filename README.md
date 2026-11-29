@@ -1,12 +1,15 @@
 # Diatia
 
+**▶ Open the app: <https://diatia.blipk.workers.dev/>** (it works in the
+browser, with no account and no installation)
+
 Diatia finds the least-cost daily diet that meets a set of nutrient targets.
 In 1945 George Stigler asked this question for 77 foods and 1939 prices.
 Diatia asks it again with common foods of today, current prices and modern
 recommended intakes. Change the targets, the foods, the limits or the
 region, and you see the new least-cost diet immediately.
 
-![Diatia with the United States data set and the US DRI targets for a man: the food filters at the top, the cost of $5.89 a day, the diet table with the amount, limit, cost and price of each food, and the foods that the diet nearly chose.](docs/images/diatia-light.png)
+[![Diatia with the United States data set and the US DRI targets for a man: the food filters at the top, the cost of $5.89 a day, the diet table with the amount, limit, cost and price of each food, the foods that the diet nearly chose, and the 30 nutrients with their intake, meter and minimum and maximum fields.](docs/images/diatia-light.png)](https://diatia.blipk.workers.dev/)
 
 ## Contents
 
@@ -245,7 +248,8 @@ pnpm preview    # serve the production build
 
 Diatia is a static site, so any static host can serve
 `packages/web/dist`. The project has a ready configuration for Cloudflare
-(Workers static assets, with security and cache headers):
+(Workers static assets, with security and cache headers). The public site,
+<https://diatia.blipk.workers.dev/>, uses it:
 
 ```sh
 pnpm exec wrangler login   # one time
