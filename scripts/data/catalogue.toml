@@ -1,0 +1,1367 @@
+# The curated food catalogue of the Diatia data sets.
+#
+# One [[food]] entry per common food. The shared fields describe the food;
+# the [food.us], [food.fr] and [food.au] tables map it to each region's
+# composition table and price sources. A food goes into a data set only when
+# its region has a composition code AND a price.
+#
+# Shared fields:
+#   id, name, icon, group      identity and food group
+#   plants, animals, allergens taxonomy (see packages/shared/src/foods.ts)
+#   yield                      edible fraction of the weight as purchased
+#   density                    g per mL, for prices per litre (default 1.0)
+#   op                         Open Food Facts category tags (packaged items)
+#   op_raw                     Open Food Facts category tags (loose items)
+#
+# Region fields:
+#   usda / ciqual / afcd       the composition code
+#   bls, bls_grams             BLS series ID and the grams of its price unit
+#   insee, insee_grams         INSEE series code and the grams of its unit
+#   aldi                       ALDI product names (price per kg on the tile)
+#   aldi_each                  ALDI product names sold per item -> grams
+#   yield                      a regional override of the edible fraction
+#
+#   ers                        USDA ERS "Item|Form" (US produce, 2023 x CPI)
+#
+# The [kinds], [traits], [units] and [limits] tables at the end of the file
+# add the food kinds, processing traits, counting units and default daily
+# limits.
+#
+# Price order: the official series (BLS, INSEE), then USDA ERS, then ALDI,
+# then the Open Prices median of the region (loose items first), then
+# (Australia only) the US price converted with the median AUD/USD price
+# ratio of the foods that have both prices.
+
+# ------------------------------------------------------------------ grains
+
+[[food]]
+id = "wheat-flour"
+name = "Wheat flour, white"
+icon = "🌾"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:wheat-flours"]
+us = { usda = "20081", bls = "APU0000701111", bls_grams = 453.6 }
+fr = { ciqual = "9435" }
+au = { afcd = "F004007", aldi = ["Plain Flour 2kg"] }
+
+[[food]]
+id = "white-rice"
+name = "White rice"
+icon = "🍚"
+group = "grains"
+plants = ["grasses"]
+op = ["en:white-rices"]
+us = { usda = "20044", bls = "APU0000701312", bls_grams = 453.6 }
+fr = { ciqual = "9100" }
+au = { afcd = "F007682", aldi = ["Long Grain Rice 2kg", "Jasmine Rice 1kg"] }
+
+[[food]]
+id = "brown-rice"
+name = "Brown rice"
+icon = "🍚"
+group = "grains"
+plants = ["grasses"]
+op = ["en:brown-rices"]
+us = { usda = "20040" }
+fr = { ciqual = "9102" }
+au = { afcd = "F007648", aldi = ["Brown Rice 1kg"] }
+
+[[food]]
+id = "pasta"
+name = "Pasta, dry"
+icon = "🍝"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:dry-pastas"]
+us = { usda = "20120", bls = "APU0000701322", bls_grams = 453.6 }
+fr = { ciqual = "9810" }
+au = { afcd = "F006458", aldi = ["Pasta Penne 500g", "Pasta Spaghetti 500g", "Fusilli Spirals 500g"] }
+
+[[food]]
+id = "white-bread"
+name = "White bread"
+icon = "🍞"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:white-breads", "en:sliced-breads"]
+us = { usda = "18069", bls = "APU0000702111", bls_grams = 453.6 }
+fr = { ciqual = "7001", insee = "M.IPC.1223.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F001463", aldi = ["White Sandwich Sliced Bread 650g"] }
+
+[[food]]
+id = "wholemeal-bread"
+name = "Wholemeal bread"
+icon = "🍞"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:wholemeal-breads"]
+us = { usda = "18075", bls = "APU0000702212", bls_grams = 453.6 }
+fr = { ciqual = "7110" }
+au = { afcd = "F001553", aldi = ["Wholemeal Sandwich Sliced Bread 650g"] }
+
+[[food]]
+id = "rolled-oats"
+name = "Rolled oats"
+icon = "🥣"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:rolled-oats"]
+us = { usda = "8120" }
+fr = { ciqual = "32140" }
+au = { afcd = "F006143", aldi = ["Rolled Oats 750g", "Quick Oats 750g"] }
+
+[[food]]
+id = "corn-flakes"
+name = "Corn flakes, fortified"
+icon = "🥣"
+group = "grains"
+plants = ["grasses"]
+allergens = ["gluten"]
+op = ["en:corn-flakes"]
+fr = { ciqual = "32005" }
+au = { afcd = "F001701", aldi = ["Corn Flakes 700g"] }
+
+[[food]]
+id = "cornmeal"
+name = "Cornmeal (polenta)"
+icon = "🌽"
+group = "grains"
+plants = ["grasses"]
+op = ["en:polentas"]
+us = { usda = "20020" }
+fr = { ciqual = "9614" }
+au = { afcd = "F003230" }
+
+# ---------------------------------------------------------------- legumes
+
+[[food]]
+id = "dried-beans"
+name = "Beans, dried"
+icon = "🫘"
+group = "legumes"
+plants = ["legumes"]
+op = ["en:dried-beans"]
+us = { usda = "16042", bls = "APU0000714233", bls_grams = 453.6 }
+fr = { ciqual = "20525" }
+
+[[food]]
+id = "canned-kidney-beans"
+name = "Kidney beans, canned"
+icon = "🫘"
+group = "legumes"
+plants = ["legumes"]
+au = { afcd = "F000448", aldi = ["Red Kidney Beans 420g"], yield = 0.6 }
+
+[[food]]
+id = "lentils"
+name = "Lentils, dried"
+icon = "🫘"
+group = "legumes"
+plants = ["legumes"]
+op = ["en:lentils"]
+us = { usda = "16069", ers = "Lentils|Dried" }
+fr = { ciqual = "20585" }
+au = { afcd = "F005184", aldi = ["Red Split Lentils 500g"] }
+
+[[food]]
+id = "chickpeas"
+name = "Chickpeas, dried"
+icon = "🫘"
+group = "legumes"
+plants = ["legumes"]
+op = ["en:chickpeas"]
+us = { usda = "16056" }
+fr = { ciqual = "20516" }
+
+[[food]]
+id = "canned-chickpeas"
+name = "Chickpeas, canned"
+icon = "🫘"
+group = "legumes"
+plants = ["legumes"]
+au = { afcd = "F002880", aldi = ["Chick Peas 420g"], yield = 0.6 }
+
+[[food]]
+id = "peanut-butter"
+name = "Peanut butter"
+icon = "🥜"
+group = "legumes"
+plants = ["legumes"]
+allergens = ["peanut"]
+op = ["en:peanut-butters"]
+us = { usda = "16098" }
+fr = { ciqual = "15202" }
+au = { afcd = "F006577", aldi = ["Smooth Peanut Butter 500g", "Crunchy Peanut Butter 500g"] }
+
+[[food]]
+id = "peanuts"
+name = "Peanuts"
+icon = "🥜"
+group = "legumes"
+plants = ["legumes"]
+allergens = ["peanut"]
+op = ["en:peanuts"]
+us = { usda = "16087" }
+fr = { ciqual = "15001" }
+au = { afcd = "F006107", aldi = ["Roasted & Salted Peanuts 750g"] }
+
+[[food]]
+id = "tofu"
+name = "Tofu, firm"
+icon = "🧊"
+group = "legumes"
+plants = ["legumes"]
+allergens = ["soy"]
+op = ["en:tofu", "en:plain-tofu"]
+us = { usda = "16126" }
+fr = { ciqual = "20904" }
+au = { afcd = "F009176", aldi = ["Firm Tofu 450g"] }
+
+[[food]]
+id = "soy-milk"
+name = "Soy milk, calcium-fortified"
+icon = "🥛"
+group = "legumes"
+plants = ["legumes"]
+allergens = ["soy"]
+density = 1.03
+op = ["en:soy-based-drinks"]
+us = { usda = "16139" }
+fr = { ciqual = "18901" }
+au = { afcd = "F008719", aldi = ["Regular Soy Milk 1L"] }
+
+# ------------------------------------------------------------- vegetables
+
+[[food]]
+id = "potatoes"
+name = "Potatoes"
+icon = "🥔"
+group = "vegetables"
+plants = ["nightshades"]
+yield = 0.98
+op = ["en:potatoes"]
+op_raw = ["en:potatoes"]
+us = { usda = "11352", bls = "APU0000712112", bls_grams = 453.6 }
+fr = { ciqual = "4008", insee = "M.IPC.8959.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000, yield = 0.8 }
+au = { afcd = "F007325", aldi = ["Washed Potatoes per kg", "White Potatoes 4kg", "Brushed Potatoes 2kg"], yield = 0.8 }
+
+[[food]]
+id = "sweet-potatoes"
+name = "Sweet potatoes"
+icon = "🍠"
+group = "vegetables"
+plants = ["morning-glories"]
+yield = 0.88
+op = ["en:sweet-potatoes"]
+op_raw = ["en:sweet-potatoes"]
+us = { usda = "11507", ers = "Sweet potatoes|Fresh" }
+fr = { ciqual = "4101" }
+au = { afcd = "F010942", aldi = ["Gold Sweet Potatoes per kg"], yield = 0.95 }
+
+[[food]]
+id = "carrots"
+name = "Carrots"
+icon = "🥕"
+group = "vegetables"
+plants = ["umbellifers"]
+yield = 0.89
+op = ["en:carrots"]
+op_raw = ["en:carrots"]
+us = { usda = "11124", ers = "Carrots, raw whole|Fresh" }
+fr = { ciqual = "20009", insee = "M.IPC.8948.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F002276", aldi = ["Carrots 1kg"] }
+
+[[food]]
+id = "onions"
+name = "Onions"
+icon = "🧅"
+group = "vegetables"
+plants = ["alliums"]
+yield = 0.9
+op = ["en:onions"]
+op_raw = ["en:onions"]
+us = { usda = "11282", ers = "Onions|Fresh" }
+fr = { ciqual = "20034", insee = "M.IPC.8953.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F006225", aldi = ["Brown Onions 1kg", "Brown Onions per kg"] }
+
+[[food]]
+id = "garlic"
+name = "Garlic"
+icon = "🧄"
+group = "vegetables"
+plants = ["alliums"]
+yield = 0.87
+op_raw = ["en:garlic"]
+us = { usda = "11215" }
+fr = { ciqual = "11000" }
+au = { afcd = "F004193", aldi = ["Garlic per kg"] }
+
+[[food]]
+id = "cabbage"
+name = "Cabbage"
+icon = "🥬"
+group = "vegetables"
+plants = ["brassicas"]
+yield = 0.8
+op_raw = ["en:cabbages"]
+us = { usda = "11109", ers = "Cabbage, green|Fresh" }
+fr = { ciqual = "20069" }
+au = { afcd = "F002015", aldi_each = { "Cabbage Half" = 800 } }
+
+[[food]]
+id = "broccoli"
+name = "Broccoli"
+icon = "🥦"
+group = "vegetables"
+plants = ["brassicas"]
+yield = 0.75
+op = ["en:broccoli"]
+op_raw = ["en:broccoli"]
+us = { usda = "11090", ers = "Broccoli heads|Fresh" }
+fr = { ciqual = "20057" }
+au = { afcd = "F001905", aldi = ["Broccoli per kg"] }
+
+[[food]]
+id = "cauliflower"
+name = "Cauliflower"
+icon = "🥦"
+group = "vegetables"
+plants = ["brassicas"]
+yield = 0.6
+op = ["en:cauliflowers"]
+op_raw = ["en:cauliflowers"]
+us = { usda = "11135", ers = "Cauliflower heads|Fresh" }
+fr = { ciqual = "20016", insee = "M.IPC.3838.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 800 }
+au = { afcd = "F002378", aldi_each = { "Cauliflower Each" = 1000 } }
+
+[[food]]
+id = "kale"
+name = "Kale"
+icon = "🥬"
+group = "vegetables"
+plants = ["brassicas"]
+yield = 0.6
+op = ["en:kale"]
+op_raw = ["en:kale"]
+us = { usda = "11233", ers = "Kale|Fresh" }
+fr = { ciqual = "20346" }
+au = { afcd = "F004781", aldi_each = { "Kale Bunch" = 250 } }
+
+[[food]]
+id = "tomatoes"
+name = "Tomatoes"
+icon = "🍅"
+group = "vegetables"
+plants = ["nightshades"]
+yield = 0.95
+op = ["en:tomatoes"]
+op_raw = ["en:tomatoes"]
+us = { usda = "11529", bls = "APU0000712311", bls_grams = 453.6 }
+fr = { ciqual = "20276", insee = "M.IPC.8955.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F009193", aldi = ["Gourmet Tomatoes per kg"] }
+
+[[food]]
+id = "canned-tomatoes"
+name = "Tomatoes, canned"
+icon = "🥫"
+group = "vegetables"
+plants = ["nightshades"]
+op = ["en:canned-tomatoes", "en:peeled-tomatoes"]
+us = { usda = "11531", ers = "Tomatoes|Canned" }
+fr = { ciqual = "20048", yield = 0.65 }
+
+[[food]]
+id = "iceberg-lettuce"
+name = "Lettuce"
+icon = "🥬"
+group = "vegetables"
+plants = ["asters"]
+yield = 0.9
+op_raw = ["en:lettuces"]
+us = { usda = "11252", bls = "APU0000712211", bls_grams = 453.6 }
+fr = { ciqual = "20031" }
+au = { afcd = "F005192", aldi_each = { "Iceberg Bagged Lettuce Each" = 500 } }
+
+[[food]]
+id = "endives"
+name = "Endives (chicory)"
+icon = "🥬"
+group = "vegetables"
+plants = ["asters"]
+yield = 0.9
+op_raw = ["en:endives"]
+fr = { ciqual = "20163", insee = "M.IPC.8952.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+
+[[food]]
+id = "spinach"
+name = "Spinach, baby leaves"
+icon = "🥬"
+group = "vegetables"
+plants = ["amaranths"]
+yield = 0.95
+op = ["en:spinaches"]
+us = { usda = "11457", ers = "Spinach, eaten raw|Fresh" }
+fr = { ciqual = "20270" }
+au = { afcd = "F008749", aldi = ["Baby Spinach 280g"] }
+
+[[food]]
+id = "green-beans"
+name = "Green beans"
+icon = "🫛"
+group = "vegetables"
+plants = ["legumes"]
+yield = 0.88
+op = ["en:green-beans"]
+op_raw = ["en:green-beans"]
+us = { usda = "11052", ers = "Green beans|Fresh" }
+fr = { ciqual = "20061", insee = "M.IPC.8958.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F000431", aldi = ["Beans 375g"] }
+
+[[food]]
+id = "frozen-peas"
+name = "Green peas, frozen"
+icon = "🫛"
+group = "vegetables"
+plants = ["legumes"]
+op = ["en:frozen-green-peas"]
+us = { usda = "11312", ers = "Green peas|Frozen" }
+fr = { ciqual = "20084" }
+au = { afcd = "F006536", aldi = ["Garden Peas 1kg"] }
+
+[[food]]
+id = "sweet-peppers"
+name = "Capsicum (sweet pepper)"
+icon = "🫑"
+group = "vegetables"
+plants = ["nightshades"]
+yield = 0.82
+op_raw = ["en:sweet-peppers"]
+us = { usda = "11333", ers = "Green peppers|Fresh" }
+fr = { ciqual = "20041", insee = "M.IPC.3965.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F002239", aldi = ["Green Capsicum per kg"] }
+
+[[food]]
+id = "cucumbers"
+name = "Cucumber"
+icon = "🥒"
+group = "vegetables"
+plants = ["gourds"]
+yield = 0.97
+op_raw = ["en:cucumbers"]
+us = { usda = "11205", ers = "Cucumbers with peel|Fresh" }
+fr = { ciqual = "20019" }
+au = { afcd = "F003320", aldi = ["Lebanese Cucumbers per kg"] }
+
+[[food]]
+id = "zucchini"
+name = "Zucchini (courgette)"
+icon = "🥒"
+group = "vegetables"
+plants = ["gourds"]
+yield = 0.95
+op = ["en:zucchini"]
+op_raw = ["en:zucchini"]
+us = { usda = "11477", ers = "Zucchini|Fresh" }
+fr = { ciqual = "20020", insee = "M.IPC.8951.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F009775", aldi = ["Zucchini per kg"] }
+
+[[food]]
+id = "pumpkin"
+name = "Pumpkin"
+icon = "🎃"
+group = "vegetables"
+plants = ["gourds"]
+yield = 0.7
+op = ["en:pumpkins"]
+op_raw = ["en:pumpkins"]
+us = { usda = "11422", ers = "Butternut squash|Fresh" }
+fr = { ciqual = "20044" }
+au = { afcd = "F007535", aldi = ["Kent Pumpkins per kg", "Whole Butternut Pumpkins per kg"] }
+
+[[food]]
+id = "mushrooms"
+name = "Mushrooms"
+icon = "🍄"
+group = "vegetables"
+plants = ["fungi"]
+yield = 0.97
+op = ["en:mushrooms"]
+op_raw = ["en:mushrooms"]
+us = { usda = "11260", ers = "Mushrooms, whole|Fresh" }
+fr = { ciqual = "20056", insee = "M.IPC.8949.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F005946", aldi = ["White Cup Mushrooms 200g", "White Flat Mushrooms 375g"] }
+
+[[food]]
+id = "leeks"
+name = "Leeks"
+icon = "🥬"
+group = "vegetables"
+plants = ["alliums"]
+yield = 0.6
+op_raw = ["en:leeks"]
+us = { usda = "11246" }
+fr = { ciqual = "20039", insee = "M.IPC.8954.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F005164", aldi_each = { "Leek Each" = 350 } }
+
+[[food]]
+id = "celery"
+name = "Celery"
+icon = "🥬"
+group = "vegetables"
+plants = ["umbellifers"]
+yield = 0.89
+op = ["en:celery"]
+op_raw = ["en:celery"]
+us = { usda = "11143", ers = "Celery, trimmed bunches|Fresh" }
+fr = { ciqual = "20023" }
+au = { afcd = "F002390", aldi_each = { "Celery Bunch" = 800 } }
+
+[[food]]
+id = "canned-corn"
+name = "Sweet corn, canned"
+icon = "🌽"
+group = "vegetables"
+plants = ["grasses"]
+yield = 0.65
+op = ["en:canned-sweet-corn"]
+us = { usda = "11172", bls = "APU0000714221", bls_grams = 453.6 }
+fr = { ciqual = "20066" }
+au = { afcd = "F003220", aldi = ["Corn Kernels 420g"] }
+
+[[food]]
+id = "avocados"
+name = "Avocado"
+icon = "🥑"
+group = "fruits"
+plants = ["laurels"]
+yield = 0.74
+op = ["en:avocados"]
+op_raw = ["en:avocados"]
+us = { usda = "9037", ers = "Avocados|Fresh" }
+fr = { ciqual = "13004", insee = "M.IPC.3841.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 200 }
+au = { afcd = "F000162", aldi = ["Avocados 1kg"] }
+
+# ----------------------------------------------------------------- fruits
+
+[[food]]
+id = "bananas"
+name = "Bananas"
+icon = "🍌"
+group = "fruits"
+plants = ["bananas"]
+yield = 0.64
+op = ["en:bananas"]
+op_raw = ["en:bananas"]
+us = { usda = "9040", bls = "APU0000711211", bls_grams = 453.6 }
+fr = { ciqual = "13005", insee = "M.IPC.8932.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F000262", aldi = ["Cavendish Bananas per kg"] }
+
+[[food]]
+id = "apples"
+name = "Apples"
+icon = "🍎"
+group = "fruits"
+plants = ["rose-family"]
+yield = 0.9
+op = ["en:apples"]
+op_raw = ["en:apples"]
+us = { usda = "9003", ers = "Apples|Fresh" }
+fr = { ciqual = "13039", insee = "M.IPC.8944.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F000091", aldi = ["Pink Lady Apples 1kg", "Granny Smith Apples 1kg"] }
+
+[[food]]
+id = "oranges"
+name = "Oranges"
+icon = "🍊"
+group = "fruits"
+plants = ["citrus"]
+yield = 0.73
+op = ["en:oranges"]
+op_raw = ["en:oranges"]
+us = { usda = "9200", bls = "APU0000711311", bls_grams = 453.6 }
+fr = { ciqual = "13034", insee = "M.IPC.8942.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F006276", aldi = ["Navel Oranges 1.5kg", "Valencia Oranges 3kg"] }
+
+[[food]]
+id = "mandarins"
+name = "Mandarins (clementines)"
+icon = "🍊"
+group = "fruits"
+plants = ["citrus"]
+yield = 0.74
+op = ["en:mandarins", "en:clementines"]
+op_raw = ["en:mandarins", "en:clementines"]
+us = { usda = "9218", ers = "Clementines|Fresh" }
+fr = { ciqual = "13024", insee = "M.IPC.8935.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F005293", aldi = ["Mandarins 1kg"] }
+
+[[food]]
+id = "lemons"
+name = "Lemons"
+icon = "🍋"
+group = "fruits"
+plants = ["citrus"]
+yield = 0.53
+op = ["en:lemons"]
+op_raw = ["en:lemons"]
+us = { usda = "9150", bls = "APU0000711412", bls_grams = 453.6 }
+fr = { ciqual = "13009", insee = "M.IPC.8934.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F005174", aldi_each = { "Lemon Each" = 120 } }
+
+[[food]]
+id = "grapefruit"
+name = "Grapefruit"
+icon = "🍊"
+group = "fruits"
+plants = ["citrus"]
+yield = 0.5
+op_raw = ["en:grapefruits"]
+us = { usda = "9112", bls = "APU0000711411", bls_grams = 453.6 }
+fr = { ciqual = "13040", insee = "M.IPC.3903.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 350 }
+
+[[food]]
+id = "pears"
+name = "Pears"
+icon = "🍐"
+group = "fruits"
+plants = ["rose-family"]
+yield = 0.9
+op = ["en:pears"]
+op_raw = ["en:pears"]
+us = { usda = "9252", ers = "Pears|Fresh" }
+fr = { ciqual = "13037", insee = "M.IPC.8943.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F006606", aldi = ["Packham Pears 1kg"] }
+
+[[food]]
+id = "strawberries"
+name = "Strawberries"
+icon = "🍓"
+group = "fruits"
+plants = ["rose-family"]
+yield = 0.94
+op = ["en:strawberries"]
+op_raw = ["en:strawberries"]
+us = { usda = "9316", bls = "APU0000711415", bls_grams = 340.2 }
+fr = { ciqual = "13014" }
+au = { afcd = "F008952", aldi = ["Strawberries 500g"] }
+
+[[food]]
+id = "grapes"
+name = "Grapes"
+icon = "🍇"
+group = "fruits"
+plants = ["grapes"]
+yield = 0.96
+op = ["en:grapes"]
+op_raw = ["en:grapes"]
+us = { usda = "9132", ers = "Grapes|Fresh" }
+fr = { ciqual = "13395" }
+au = { afcd = "F004254", aldi = ["Red Seedless Grapes per kg", "White Seedless Grapes per kg"] }
+
+[[food]]
+id = "kiwifruit"
+name = "Kiwifruit"
+icon = "🥝"
+group = "fruits"
+plants = ["kiwifruit"]
+yield = 0.86
+op = ["en:kiwifruits"]
+op_raw = ["en:kiwis"]
+us = { usda = "9148", ers = "Kiwi|Fresh" }
+fr = { ciqual = "13021", insee = "M.IPC.3840.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 75 }
+au = { afcd = "F004815", aldi = ["Gold Kiwifruit per kg"] }
+
+[[food]]
+id = "raisins"
+name = "Raisins"
+icon = "🍇"
+group = "fruits"
+plants = ["grapes"]
+op = ["en:raisins"]
+us = { usda = "9298", ers = "Grapes (raisins)|Dried" }
+fr = { ciqual = "13046" }
+
+[[food]]
+id = "orange-juice"
+name = "Orange juice"
+icon = "🧃"
+group = "fruits"
+plants = ["citrus"]
+density = 1.04
+op = ["en:orange-juices"]
+us = { usda = "9206", ers = "Oranges, ready to drink|Juice" }
+fr = { ciqual = "2070" }
+au = { afcd = "F004114" }
+
+# ------------------------------------------------------------ nuts, seeds
+
+[[food]]
+id = "almonds"
+name = "Almonds"
+icon = "🌰"
+group = "nuts-seeds"
+plants = ["rose-family"]
+allergens = ["tree-nut"]
+op = ["en:almonds"]
+us = { usda = "12061" }
+fr = { ciqual = "15000" }
+au = { afcd = "F006081", aldi = ["Natural Almonds 750g"] }
+
+[[food]]
+id = "walnuts"
+name = "Walnuts"
+icon = "🌰"
+group = "nuts-seeds"
+plants = ["walnuts"]
+allergens = ["tree-nut"]
+op = ["en:walnuts"]
+op_raw = ["en:walnuts"]
+us = { usda = "12155" }
+fr = { ciqual = "15005" }
+au = { afcd = "F006116", aldi = ["Natural Walnuts 500g"] }
+
+[[food]]
+id = "sunflower-seeds"
+name = "Sunflower seeds"
+icon = "🌻"
+group = "nuts-seeds"
+plants = ["asters"]
+op = ["en:sunflower-seeds"]
+us = { usda = "12036" }
+fr = { ciqual = "15045" }
+au = { afcd = "F008215", aldi = ["Sunflower Seeds 250g"] }
+
+# ------------------------------------------------------------------ dairy
+
+[[food]]
+id = "milk-whole"
+name = "Milk, whole"
+icon = "🥛"
+group = "dairy"
+animals = ["dairy"]
+density = 1.03
+op = ["en:whole-milks"]
+us = { usda = "1077", bls = "APU0000709112", bls_grams = 3899 }
+fr = { ciqual = "19016" }
+au = { afcd = "F005634", aldi = ["Full Cream Milk 2L", "Full Cream Milk 3L"] }
+
+[[food]]
+id = "milk-low-fat"
+name = "Milk, low-fat"
+icon = "🥛"
+group = "dairy"
+animals = ["dairy"]
+density = 1.03
+op = ["en:semi-skimmed-milks"]
+us = { usda = "1079", bls = "APU0000FJ1101", bls_grams = 3899 }
+fr = { ciqual = "19033" }
+au = { afcd = "F005614", aldi = ["Light Milk 2L"] }
+
+[[food]]
+id = "yogurt"
+name = "Yogurt, plain"
+icon = "🥣"
+group = "dairy"
+animals = ["dairy"]
+op = ["en:plain-yogurts"]
+us = { usda = "1116", bls = "APU0000FJ4101", bls_grams = 226.8 }
+fr = { ciqual = "19600" }
+au = { afcd = "F009694", aldi = ["Light Greek Style Natural Yogurt 1kg"] }
+
+[[food]]
+id = "cheddar"
+name = "Cheddar cheese"
+icon = "🧀"
+group = "dairy"
+animals = ["dairy"]
+op = ["en:cheddar-cheeses"]
+us = { usda = "1009", bls = "APU0000710212", bls_grams = 453.6 }
+fr = { ciqual = "12726" }
+au = { afcd = "F002414", aldi = ["Tasty Cheese Block 1kg", "Tasty Cheese Block 500g"] }
+
+[[food]]
+id = "emmental"
+name = "Emmental cheese"
+icon = "🧀"
+group = "dairy"
+animals = ["dairy"]
+op = ["en:emmentaler"]
+fr = { ciqual = "12115" }
+
+[[food]]
+id = "butter"
+name = "Butter"
+icon = "🧈"
+group = "fats-oils"
+animals = ["dairy"]
+op = ["en:butters"]
+us = { usda = "1001", bls = "APU0000FS1101", bls_grams = 453.6 }
+fr = { ciqual = "16402" }
+au = { afcd = "F001973" }
+
+[[food]]
+id = "ice-cream"
+name = "Ice cream, vanilla"
+icon = "🍨"
+group = "sweets-snacks"
+animals = ["dairy"]
+density = 0.55
+op = ["en:ice-creams"]
+us = { usda = "19095", bls = "APU0000710411", bls_grams = 1041 }
+fr = { ciqual = "39500" }
+au = { afcd = "F004508", aldi = ["Vanilla Bean Ice Cream 1L"] }
+
+# ------------------------------------------------------------------- eggs
+
+[[food]]
+id = "eggs"
+name = "Eggs"
+icon = "🥚"
+group = "eggs"
+animals = ["eggs"]
+yield = 0.88
+op = ["en:chicken-eggs"]
+us = { usda = "1123", bls = "APU0000708111", bls_grams = 680 }
+fr = { ciqual = "22000" }
+au = { afcd = "F003729", aldi = ["Cage Eggs 700g", "Free Range Eggs 700g"] }
+
+# ------------------------------------------------------------------- meat
+
+[[food]]
+id = "ground-beef"
+name = "Beef mince"
+icon = "🥩"
+group = "meat"
+animals = ["meat"]
+op = ["en:ground-beef"]
+us = { usda = "23572", bls = "APU0000703112", bls_grams = 453.6 }
+au = { afcd = "F000678", aldi = ["Regular Beef Mince 500g", "3 Star Beef Mince per kg"] }
+
+[[food]]
+id = "beef-stew"
+name = "Beef chuck (stewing)"
+icon = "🥩"
+group = "meat"
+animals = ["meat"]
+us = { usda = "23094", bls = "APU0000703432", bls_grams = 453.6 }
+fr = { ciqual = "6270" }
+
+[[food]]
+id = "beef-steak"
+name = "Beef steak (rump or sirloin)"
+icon = "🥩"
+group = "meat"
+animals = ["meat"]
+op = ["en:beef-steaks"]
+us = { usda = "13929", bls = "APU0000703613", bls_grams = 453.6 }
+fr = { ciqual = "6206", insee = "M.IPC.1187.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F000765", aldi = ["Beef Rump Steak 250g"] }
+
+[[food]]
+id = "pork-chops"
+name = "Pork loin chops"
+icon = "🥩"
+group = "meat"
+animals = ["meat"]
+op = ["en:pork-chops"]
+us = { usda = "10164", bls = "APU0000704212", bls_grams = 453.6 }
+fr = { ciqual = "28302", insee = "M.IPC.1264.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F007019", aldi = ["Pork Loin Chops per kg"], yield = 0.8 }
+
+[[food]]
+id = "ham"
+name = "Ham"
+icon = "🍖"
+group = "meat"
+animals = ["meat"]
+op = ["en:hams"]
+us = { usda = "7029", bls = "APU0000704312", bls_grams = 453.6 }
+fr = { ciqual = "28917", insee = "M.IPC.1272.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F004299", aldi = ["Australian Half Leg Ham"], yield = 0.8 }
+
+[[food]]
+id = "bacon"
+name = "Bacon"
+icon = "🥓"
+group = "meat"
+animals = ["meat"]
+op = ["en:bacon"]
+us = { usda = "10123", bls = "APU0000704111", bls_grams = 453.6 }
+fr = { ciqual = "28502" }
+au = { afcd = "F000228", aldi = ["Short Cut Bacon 1kg"] }
+
+[[food]]
+id = "lamb"
+name = "Lamb (chops or leg, bone-in)"
+icon = "🍖"
+group = "meat"
+animals = ["meat"]
+yield = 0.75
+op = ["en:lamb-chops"]
+fr = { ciqual = "21500" }
+au = { afcd = "F005017", aldi = ["Half Lamb Leg Bone In per kg", "Lamb Loin Chops per kg"] }
+
+[[food]]
+id = "liver"
+name = "Liver (beef or veal)"
+icon = "🫀"
+group = "meat"
+animals = ["meat"]
+op = ["en:beef-livers"]
+us = { usda = "13325" }
+fr = { ciqual = "40106", insee = "M.IPC.1139.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+
+# ---------------------------------------------------------------- poultry
+
+[[food]]
+id = "chicken-whole"
+name = "Chicken, whole"
+icon = "🍗"
+group = "poultry"
+animals = ["poultry"]
+yield = 0.68
+op = ["en:whole-chickens"]
+op_raw = ["en:whole-chickens"]
+us = { usda = "5006", bls = "APU0000706111", bls_grams = 453.6 }
+fr = { ciqual = "36016" }
+
+[[food]]
+id = "chicken-breast"
+name = "Chicken breast, boneless"
+icon = "🍗"
+group = "poultry"
+animals = ["poultry"]
+op = ["en:chicken-breasts"]
+us = { usda = "5062", bls = "APU0000FF1101", bls_grams = 453.6 }
+fr = { ciqual = "36017" }
+au = { afcd = "F002594", aldi = ["RSPCA Approved Chicken Breast Fillets per kg", "RSPCA Approved Chicken Breast Fillets Bulk Pack per kg"] }
+
+[[food]]
+id = "chicken-legs"
+name = "Chicken legs, bone-in"
+icon = "🍗"
+group = "poultry"
+animals = ["poultry"]
+yield = 0.75
+op = ["en:chicken-legs"]
+us = { usda = "5075", bls = "APU0000706212", bls_grams = 453.6 }
+fr = { ciqual = "36002" }
+au = { afcd = "F002650", aldi = ["RSPCA Approved Chicken Drumsticks Bulk Pack 2kg", "Free Range Chicken Drumsticks per kg"], yield = 0.7 }
+
+[[food]]
+id = "chicken-thighs"
+name = "Chicken thigh fillets"
+icon = "🍗"
+group = "poultry"
+animals = ["poultry"]
+op = ["en:chicken-thighs"]
+us = { usda = "5091" }
+au = { afcd = "F002806", aldi = ["RSPCA Approved Chicken Thigh Fillets per kg", "RSPCA Approved Chicken Thigh Bulk per kg"] }
+
+# ---------------------------------------------------------------- seafood
+
+[[food]]
+id = "canned-tuna"
+name = "Tuna, canned"
+icon = "🐟"
+group = "seafood"
+animals = ["fish"]
+yield = 0.75
+op = ["en:canned-tunas"]
+us = { usda = "15121" }
+fr = { ciqual = "26039" }
+au = { afcd = "F009285", aldi = ["Yellowfin Tuna in Springwater 425g"] }
+
+[[food]]
+id = "canned-salmon"
+name = "Salmon, canned"
+icon = "🐟"
+group = "seafood"
+animals = ["fish"]
+yield = 0.8
+op = ["en:canned-salmons"]
+us = { usda = "15084" }
+fr = { ciqual = "26119" }
+au = { afcd = "F007860", aldi = ["Premium Red Salmon 105g"] }
+
+[[food]]
+id = "canned-sardines"
+name = "Sardines, canned"
+icon = "🐟"
+group = "seafood"
+animals = ["fish"]
+yield = 0.8
+op = ["en:canned-sardines"]
+us = { usda = "15088" }
+fr = { ciqual = "26034" }
+
+[[food]]
+id = "white-fish"
+name = "White fish fillets"
+icon = "🐟"
+group = "seafood"
+animals = ["fish"]
+op = ["en:cod-fillets"]
+us = { usda = "15015" }
+fr = { ciqual = "26095", insee = "M.IPC.8904.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F000402", aldi = ["Basa Fillets 1kg"] }
+
+[[food]]
+id = "prawns"
+name = "Prawns (shrimp)"
+icon = "🦐"
+group = "seafood"
+animals = ["shellfish"]
+yield = 0.5
+op = ["en:shrimps", "en:prawns"]
+us = { usda = "15270" }
+fr = { ciqual = "10007", insee = "M.IPC.8921.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+au = { afcd = "F007422", aldi = ["Jumbo Raw Prawn Cutlets 240g"], yield = 1.0 }
+
+[[food]]
+id = "mussels"
+name = "Mussels, in shell"
+icon = "🦪"
+group = "seafood"
+animals = ["shellfish"]
+yield = 0.3
+op = ["en:mussels"]
+us = { usda = "15164" }
+fr = { ciqual = "10014", insee = "M.IPC.8922.PRIX_MOYEN.FM.EUROS.BRUT.FALSE", insee_grams = 1000 }
+
+# ------------------------------------------------------------- fats, oils
+
+[[food]]
+id = "canola-oil"
+name = "Canola (rapeseed) oil"
+icon = "🫗"
+group = "fats-oils"
+plants = ["brassicas"]
+density = 0.92
+op = ["en:canola-oils", "en:rapeseed-oils"]
+us = { usda = "4582" }
+fr = { ciqual = "17130" }
+au = { afcd = "F006159", aldi = ["Canola Oil 2L"] }
+
+[[food]]
+id = "olive-oil"
+name = "Olive oil"
+icon = "🫒"
+group = "fats-oils"
+plants = ["olives"]
+density = 0.92
+op = ["en:olive-oils"]
+us = { usda = "4053" }
+fr = { ciqual = "17270" }
+au = { afcd = "F006177", aldi = ["Australian Extra Virgin Olive Oil 3L", "Australian Extra Virgin Olive Oil 750ml"] }
+
+[[food]]
+id = "margarine"
+name = "Margarine (vegetable spread)"
+icon = "🧈"
+group = "fats-oils"
+op = ["en:margarines"]
+us = { usda = "4610" }
+au = { afcd = "F005309", aldi = ["Olive Spread Classic 500g"] }
+
+# ------------------------------------------------------- sweets and snacks
+
+[[food]]
+id = "sugar"
+name = "Sugar, white"
+icon = "🍬"
+group = "sweets-snacks"
+op = ["en:white-sugars", "en:granulated-sugars"]
+us = { usda = "19335", bls = "APU0000715211", bls_grams = 453.6 }
+fr = { ciqual = "31016" }
+au = { afcd = "F008976", aldi = ["White Sugar 2kg"] }
+
+[[food]]
+id = "dark-chocolate"
+name = "Dark chocolate"
+icon = "🍫"
+group = "sweets-snacks"
+plants = ["mallows"]
+op = ["en:dark-chocolates"]
+us = { usda = "19904" }
+fr = { ciqual = "31005" }
+au = { afcd = "F002921", aldi = ["Dark Chocolate Block 200g"] }
+
+[[food]]
+id = "cookies"
+name = "Chocolate chip cookies"
+icon = "🍪"
+group = "sweets-snacks"
+plants = ["grasses", "mallows"]
+animals = ["dairy", "eggs"]
+allergens = ["gluten"]
+op = ["en:chocolate-chip-cookies"]
+us = { usda = "18159", bls = "APU0000702421", bls_grams = 453.6 }
+fr = { ciqual = "24000" }
+au = { afcd = "F001170", aldi = ["Choc Chip Cookies 500g"] }
+
+[[food]]
+id = "potato-chips"
+name = "Potato chips (crisps)"
+icon = "🥔"
+group = "sweets-snacks"
+plants = ["nightshades"]
+op = ["en:potato-crisps"]
+us = { usda = "19411", bls = "APU0000718311", bls_grams = 453.6 }
+fr = { ciqual = "4004" }
+au = { afcd = "F007193", aldi = ["Crinkle Cut Original Potato Chips 230g"] }
+
+# ===================================================================
+# Food attributes
+#
+# These tables map one attribute value to the IDs of the foods that have
+# it, so each list stays short and easy to check. The build copies them
+# onto the foods. An unknown food ID stops the build.
+
+# ------------------------------------------------------------------ kinds
+#
+# The food kinds: sub-types of a food group or of an animal source. The app
+# shows them inside the chip of their group (and of their animal source), so
+# a user can remove beef but keep pork. A food can have more than one kind:
+# canned salmon is "salmon" and "canned-fish". The kind IDs, groups and
+# animal sources are in packages/shared/src/foods.ts and
+# packages/diet/src/taxonomy.ts.
+
+[kinds]
+# grains
+wheat = ["wheat-flour", "pasta", "white-bread", "wholemeal-bread"]
+rice = ["white-rice", "brown-rice"]
+oats = ["rolled-oats"]
+maize = ["corn-flakes", "cornmeal"]
+# legumes
+beans = ["dried-beans", "canned-kidney-beans"]
+lentils = ["lentils"]
+chickpeas = ["chickpeas", "canned-chickpeas"]
+peanuts = ["peanuts", "peanut-butter"]
+soy = ["tofu", "soy-milk"]
+# vegetables
+roots = ["potatoes", "sweet-potatoes", "carrots"]
+onions = ["onions", "garlic", "leeks"]
+leafy-greens = ["cabbage", "kale", "iceberg-lettuce", "endives", "spinach"]
+florets-stalks = ["broccoli", "cauliflower", "celery"]
+fruiting-vegetables = ["tomatoes", "canned-tomatoes", "sweet-peppers", "cucumbers", "zucchini", "pumpkin"]
+pods-corn = ["green-beans", "frozen-peas", "canned-corn"]
+mushrooms = ["mushrooms"]
+# fruits
+citrus = ["oranges", "mandarins", "lemons", "grapefruit", "orange-juice"]
+apples-pears = ["apples", "pears"]
+berries-grapes = ["strawberries", "grapes", "raisins"]
+tropical-fruit = ["bananas", "kiwifruit", "avocados"]
+dried-fruit = ["raisins"]
+fruit-juice = ["orange-juice"]
+# nuts and seeds
+almonds = ["almonds"]
+walnuts = ["walnuts"]
+seeds = ["sunflower-seeds"]
+# dairy (butter is in fats and oils, ice cream in sweets and snacks)
+milk = ["milk-whole", "milk-low-fat"]
+yogurt = ["yogurt"]
+cheese = ["cheddar", "emmental"]
+butter = ["butter"]
+ice-cream = ["ice-cream"]
+# meat
+beef = ["ground-beef", "beef-stew", "beef-steak"]
+pork = ["pork-chops", "ham", "bacon"]
+lamb = ["lamb"]
+offal = ["liver"]
+# fish and shellfish
+salmon = ["canned-salmon"]
+tuna = ["canned-tuna"]
+sardines = ["canned-sardines"]
+white-fish = ["white-fish"]
+canned-fish = ["canned-tuna", "canned-salmon", "canned-sardines"]
+prawns = ["prawns"]
+mussels = ["mussels"]
+# fats and oils
+olive-oil = ["olive-oil"]
+canola-oil = ["canola-oil"]
+margarine = ["margarine"]
+# sweets and snacks
+sugar = ["sugar"]
+chocolate = ["dark-chocolate"]
+biscuits = ["cookies"]
+chips = ["potato-chips"]
+
+# ----------------------------------------------------------------- traits
+#
+# Processing traits. "processed" means industrially processed foods: breads,
+# breakfast cereals, processed meats, spreads, fortified drinks and snacks.
+# Canned foods have their own trait. "refined-sugar" marks foods with a lot
+# of added refined sugar.
+
+[traits]
+canned = [
+    "canned-kidney-beans",
+    "canned-chickpeas",
+    "canned-tomatoes",
+    "canned-corn",
+    "canned-tuna",
+    "canned-salmon",
+    "canned-sardines",
+]
+processed = [
+    "white-bread",
+    "wholemeal-bread",
+    "corn-flakes",
+    "peanut-butter",
+    "soy-milk",
+    "ham",
+    "bacon",
+    "margarine",
+    "cookies",
+    "potato-chips",
+    "ice-cream",
+    "dark-chocolate",
+]
+refined-sugar = ["sugar", "corn-flakes", "cookies", "dark-chocolate", "ice-cream"]
+
+# ------------------------------------------------------------------ units
+#
+# The units of foods that people count. `grams` is the edible weight of one
+# typical medium item (USDA household measures, rounded).
+
+[units]
+eggs = { one = "egg", many = "eggs", grams = 50 }
+white-bread = { one = "slice", many = "slices", grams = 28 }
+wholemeal-bread = { one = "slice", many = "slices", grams = 32 }
+bananas = { one = "banana", many = "bananas", grams = 118 }
+apples = { one = "apple", many = "apples", grams = 165 }
+pears = { one = "pear", many = "pears", grams = 160 }
+oranges = { one = "orange", many = "oranges", grams = 130 }
+mandarins = { one = "mandarin", many = "mandarins", grams = 75 }
+lemons = { one = "lemon", many = "lemons", grams = 60 }
+grapefruit = { one = "grapefruit", many = "grapefruit", grams = 250 }
+kiwifruit = { one = "kiwifruit", many = "kiwifruit", grams = 70 }
+avocados = { one = "avocado", many = "avocados", grams = 140 }
+potatoes = { one = "potato", many = "potatoes", grams = 170 }
+sweet-potatoes = { one = "sweet potato", many = "sweet potatoes", grams = 130 }
+carrots = { one = "carrot", many = "carrots", grams = 60 }
+onions = { one = "onion", many = "onions", grams = 110 }
+garlic = { one = "clove", many = "cloves", grams = 3 }
+tomatoes = { one = "tomato", many = "tomatoes", grams = 120 }
+sweet-peppers = { one = "pepper", many = "peppers", grams = 120 }
+cucumbers = { one = "cucumber", many = "cucumbers", grams = 300 }
+zucchini = { one = "zucchini", many = "zucchini", grams = 200 }
+leeks = { one = "leek", many = "leeks", grams = 90 }
+cookies = { one = "cookie", many = "cookies", grams = 10 }
+
+# ----------------------------------------------------------------- limits
+#
+# The default maximum daily amount of each food, in edible grams, or in
+# units (`{ units = 3 }`) for a food in [units]. The limits keep the least-
+# cost diet near normal eating: no food is a large part of the day, and
+# foods with a health limit (liver for vitamin A, processed meat, tuna for
+# mercury, sugar, oils) stay small. The user can change or clear each one.
+
+[limits]
+# grains
+wheat-flour = 200
+white-rice = 250
+brown-rice = 250
+pasta = 200
+white-bread = { units = 8 }
+wholemeal-bread = { units = 8 }
+rolled-oats = 150
+corn-flakes = 100
+cornmeal = 200
+# legumes (dry weight unless canned)
+dried-beans = 150
+canned-kidney-beans = 400
+lentils = 150
+chickpeas = 150
+canned-chickpeas = 400
+peanut-butter = 50
+peanuts = 60
+tofu = 300
+soy-milk = 750
+# vegetables
+potatoes = { units = 4 }
+sweet-potatoes = { units = 4 }
+carrots = { units = 5 }
+onions = { units = 2 }
+garlic = { units = 6 }
+cabbage = 400
+broccoli = 400
+cauliflower = 400
+kale = 300
+tomatoes = { units = 4 }
+canned-tomatoes = 400
+iceberg-lettuce = 300
+endives = 300
+spinach = 300
+green-beans = 400
+frozen-peas = 300
+sweet-peppers = { units = 2 }
+cucumbers = { units = 1 }
+zucchini = { units = 2 }
+pumpkin = 400
+mushrooms = 300
+leeks = { units = 3 }
+celery = 300
+canned-corn = 300
+# fruits
+avocados = { units = 1 }
+bananas = { units = 3 }
+apples = { units = 3 }
+oranges = { units = 3 }
+mandarins = { units = 4 }
+lemons = { units = 1 }
+grapefruit = { units = 1 }
+pears = { units = 3 }
+strawberries = 300
+grapes = 300
+kiwifruit = { units = 4 }
+raisins = 60
+orange-juice = 250
+# nuts and seeds
+almonds = 60
+walnuts = 60
+sunflower-seeds = 50
+# dairy and eggs
+milk-whole = 750
+milk-low-fat = 750
+yogurt = 500
+cheddar = 80
+emmental = 80
+butter = 30
+ice-cream = 150
+eggs = { units = 3 }
+# meat and poultry
+ground-beef = 200
+beef-stew = 200
+beef-steak = 200
+pork-chops = 200
+ham = 50
+bacon = 50
+lamb = 200
+liver = 30
+chicken-whole = 300
+chicken-breast = 300
+chicken-legs = 300
+chicken-thighs = 300
+# fish and shellfish
+canned-tuna = 100
+canned-salmon = 150
+canned-sardines = 150
+white-fish = 250
+prawns = 200
+mussels = 250
+# fats, oils and sweets
+canola-oil = 40
+olive-oil = 40
+margarine = 30
+sugar = 50
+dark-chocolate = 40
+cookies = { units = 5 }
+potato-chips = 50

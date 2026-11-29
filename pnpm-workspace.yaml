@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+allowBuilds:
+  dprint: true
+  # Wrangler (Cloudflare deploys): the native binaries come from optional
+  # platform packages, so the install scripts do not need to run.
+  esbuild: false
+  workerd: false
+
+# Tools that load the TypeScript compiler API get a pinned TypeScript from the
+# readPackage hook in .pnpmfile.cjs. The workspace "tsc" is TypeScript 7.

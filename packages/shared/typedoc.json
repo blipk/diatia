@@ -1,0 +1,44 @@
+{
+    // TypeDoc configuration for @diatia/shared: the shared types and IDs.
+    // The generated HTML goes to docs/api/shared (see the root gen-docs
+    // script and the pre-commit hook).
+    "$schema": "https://typedoc.org/schema.json",
+
+    // Input
+    "tsconfig": "./tsconfig.json",
+    "entryPoints": ["./src/"],
+    "entryPointStrategy": "expand",
+    "exclude": ["**/node_modules/**/*"],
+
+    // Output: API reference only. The package README stays separate and
+    // links here.
+    "readme": "none",
+    "cleanOutputDir": true,
+    "out": "../../docs/api/shared",
+    "githubPages": true,
+
+    // Validation: this package is fully documented. Keep it that way.
+    "validation": {
+        "notExported": true,
+        "invalidLink": true
+    },
+    "requiredToBeDocumented": [
+        "Enum", "EnumMember", "Function", "Class",
+        "Interface", "Method", "Accessor", "TypeAlias"
+    ],
+
+    // Options
+    "includeVersion": true,
+    "excludeExternals": true,
+    "externalPattern": ["**/node_modules/**/*"],
+    "excludeNotDocumented": false,
+
+    // Navigation
+    "navigation": {
+        "includeCategories": true,
+        "includeGroups": false,
+        "includeFolders": true
+    },
+    "categorizeByGroup": false,
+    "searchInComments": true
+}

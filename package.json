@@ -1,0 +1,51 @@
+{
+    "name": "diatia",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Least-cost diet workbench: Stigler-style diets from modern regional foods and prices, solved with linear programming",
+    "type": "module",
+    "license": "SEE LICENSE IN LICENCE.md",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.23.0",
+            "onFail": "download"
+        }
+    },
+    "packageManager": "pnpm@12.23.0",
+    "scripts": {
+        "dev": "pnpm --filter @diatia/web dev",
+        "preview": "pnpm --filter @diatia/web preview",
+        "build": "pnpm -r build",
+        "typecheck": "pnpm -r typecheck && tsc -p testing --noEmit",
+        "lint": "oxlint --type-aware",
+        "lintfix": "dprint fmt && oxlint --type-aware --fix",
+        "format": "dprint fmt",
+        "gen-docs": "pnpm -r gen-docs",
+        "data:build": "cd scripts/data && uv run --script build_datasets.py",
+        "test": "vitest run --config testing/vitest.config.ts",
+        "test:watch": "vitest --config testing/vitest.config.ts",
+        "preview:cf": "pnpm build && wrangler dev",
+        "deploy:cf": "pnpm build && wrangler deploy",
+        "deploy:cf:preview": "pnpm build && wrangler versions upload",
+        "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
+    },
+    "devDependencies": {
+        "@diatia/diet": "workspace:*",
+        "@diatia/lp": "workspace:*",
+        "@diatia/shared": "workspace:*",
+        "@microsoft/tsdoc": "^0.17.1",
+        "@microsoft/tsdoc-config": "^0.18.3",
+        "@stylistic/eslint-plugin": "^6.0.1",
+        "@types/node": "^24.19.2",
+        "dprint": "^0.65.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-tsdoc": "^0.5.4",
+        "oxlint": "^1.94.0",
+        "oxlint-tsgolint": "^7.0.2007",
+        "typedoc": "^0.28.20",
+        "typescript": "~7.0.2",
+        "vitest": "^5.1.1",
+        "wrangler": "^4.166.0"
+    }
+}

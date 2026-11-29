@@ -1,0 +1,13 @@
+{
+    // On save: oxlint fixes the house style (spacing, quotes, semis,
+    // ALIGNED colons, etc.). This keeps the alignment. A formatter cannot.
+    "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit"
+    },
+    // Do NOT enable formatOnSave: VS Code runs it AFTER codeActionsOnSave, so
+    // dprint would remove the oxlint alignment and spaces-in-parens on every
+    // save. Line-splitting (dprint) runs through `pnpm run format` / `lintfix`.
+    "editor.formatOnSave": false,
+    // Show the tsgolint type-aware diagnostics in the editor.
+    "oxc.typeAware": true
+}

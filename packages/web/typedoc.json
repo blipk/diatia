@@ -1,0 +1,41 @@
+{
+    // TypeDoc configuration for @diatia/web: the React application. The
+    // generated HTML goes to docs/api/web (see the root gen-docs script and
+    // the pre-commit hook). Validation is less strict than for the library
+    // packages, because most components are internal wiring, not an API.
+    "$schema": "https://typedoc.org/schema.json",
+
+    // Input: the app tsconfig (the package root tsconfig is a solution file).
+    "tsconfig": "./tsconfig.app.json",
+    "entryPoints": ["./src/"],
+    "entryPointStrategy": "expand",
+    "exclude": ["**/node_modules/**/*"],
+
+    // Output: API reference only. The package README stays separate and
+    // links here.
+    "readme": "none",
+    "cleanOutputDir": true,
+    "out": "../../docs/api/web",
+    "githubPages": true,
+
+    // Validation
+    "validation": {
+        "notExported": false,
+        "invalidLink": true
+    },
+
+    // Options
+    "includeVersion": true,
+    "excludeExternals": true,
+    "externalPattern": ["**/node_modules/**/*"],
+    "excludeNotDocumented": false,
+
+    // Navigation
+    "navigation": {
+        "includeCategories": true,
+        "includeGroups": false,
+        "includeFolders": true
+    },
+    "categorizeByGroup": false,
+    "searchInComments": true
+}

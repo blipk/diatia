@@ -1,0 +1,81 @@
+Instead of the 77 Stigler foods use modern available foods, find some free data you can use for this, preferably multiple chooseable data sets that are made available, such as US vs AU vs Europe
+
+Allow setting limits on macronutrients (carbs, fats, etc), also add any minerals, nutrients or vitamins that may not be included in stiglers original, alos allow for toggling on/off of non-essential ones, use sane defaults.
+
+Remove the 1939 prices, prices should be in todays currency, currency should be selectable, use a public API.
+
+Get rid of the side text and the subtext in the header.
+
+Change the variation and save functionality, remove that region and instead there should just be a single but save button in the top right of the main area, clicking the left larger side of the save button saves it with a generic name, but a smaller icon button on the right side inside the main button will save but first show a modal to choose a name.
+
+Saved variations should be available in the preset dropdown and manged from there, use a custom select component if required, the section at the bottom page is no longer needed.
+
+All the foods filters should be in a horizontal region at the top of the page below the header, it should have tabs with icons for each of the filter groups, and each food/group/etc should have icons where available. Diet style presets should be revealed from a drop down on this horizontal filtering region. Foods should also be able to filtered from an icon button in the diet view.
+
+Since everything has been moved from the pages left column except nutrient targets the left region should just be removed and setting nutrient targets should be intelligently integrated into the `Nutrients per day` section.
+
+
+
+
+
+Add a button to switch between light and dark mode.
+
+Add a button to reset all saved user state.
+
+Vitamins should be above minerals.
+
+It needs to handle min/max conflicts on the nutrient inputs.
+
+Should be a way to exclude canned or processed foods. There should also be an option to filter refined sugar.
+
+There should be a way to set a weight or number limit on certain foods, e.g. 4 eggs a day or 50g of wheat a day, preferably inline on the diet menu, but also reflected in the foods filter tab. Set some sane defaults for these.
+
+The animal sources for "meat" should be further split into beef, lamb, pork, etc, do this by an icon inside the right side of the meat button that expands it revealing the other meat types. Do the same for fish (salmon, white fish, canned, etc). Also do the same for dairy. This should also be done similarly for the oils food group into types of oils, as well as the nuts and seeds, legumes, fruits, vegetables and wherever else appropriate.
+
+We need another filter group for vitamin supplements, e.g. supplementing vitamin K or otherwise, all off by default.
+
+The line items in the nutrients list are a bit too tall, try and slim them down, put some notes behind tooltips (use a custom component) on an info icon where appropriate, same for the diet list, and generally try and slim down the spacing on the page so as much content can fit on the screen as possible, but still make it usable. Maybe instead the nutrient line items could be made a bit taller and not as wide and then the nutrient sections can be side by side in columns so the page doesn't have to be scrolled down.
+
+The caret on the presets select drop down isn't on the right like it should be.
+
+Use browser timezone data to choose appropriate defaults for the foods & prices and currency, but if the user changes it and revisits the page they should stay as the user chose. Also move the relevant presets for the region to the top of the presets dropdown options.
+
+Instead of having seperate presets for Man & Woman, just have a simple toggle/switcher to the right of the presets button for choosing gender.
+
+Saved variations should actually be seperate from and in a seperate select drop down to the data set presets, changing the current preset will link to the currently active save.
+
+Remove the sources footer from the page, instead just have a general text in the footer, and the sources will be moved behind an info icon button in the top right of hte page that opens a modal with sources and more detailed information about the app.
+
+
+
+
+The expanding filters need an animation, and the expanded items should be attached t the button and each other.
+
+Completely redo the core CSS in a more square and natural brutalism styled and themed, include animations for anything in the UI that changes.
+
+The min/max errors need lettered vitamins correctly captalised, and instead should just show an error icon and the text is shown in a tooltip on hover.
+
+Add tool tips to parts of the bar graph.
+
+Add the mouse scrolling component from cosmic weather to all the number inputs.
+
+Grains, legumes and all processing off by default
+
+In the supplement tab, allow setting selected supplement prices and daily dosage.
+
+In the information modal, standardise the sources into similar sections instead of singling out Australia. Generally make it look more legal and commercial too, dietary advice disclaimers and limitations are not really required there and should be explained in adjacent policies when/if commercialised.
+
+Add a LICENCE explaining that any commercialisation should contact the owner (un-named, just use 'owner') for usage rights exchange, free use and changes for free use are permitted as per universal law.
+
+Remove various obvious explanatory notes from the UI such as this: `Max per day is the edible amount. Empty: no limit.`, also the footer should be simplified and specify the usage, algorithm and technical feat exactly.
+
+
+
+For setting the supplement dosage, let it set it in exact units, not in "tablets". Also make the supplement list more exhaustive.
+
+Tone down the brutalism and boldness, make it more natural and flowing and less bold.
+
+
+
+
+Add a configuration for deploying to cloudfare as a static site, provide instructions for setting this up.

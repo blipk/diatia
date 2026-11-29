@@ -1,0 +1,365 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "react", "oxc", "jsx-a11y", "import"],
+    "jsPlugins": [
+        "@stylistic/eslint-plugin",
+        "eslint-plugin-tsdoc",
+        { "name": "rhc", "specifier": "eslint-plugin-react-hooks" },
+        "./oxlint-plugins/camelcase.mjs",
+        "./oxlint-plugins/house.mjs"
+    ],
+    "ignorePatterns": [
+        "dist/**",
+        "**/dist/**",
+        "docs/**",
+        "node_modules/**",
+        "**/node_modules/**",
+        "packages/diet/src/datasets/generated/**",
+        "scripts/data/cache/**"
+    ],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "error"
+    },
+    "overrides": [
+        {
+            "files": ["**/*.{ts,tsx}"],
+            "rules": {
+                "eqeqeq": ["error", "always"],
+                "no-underscore-dangle": "warn",
+                "func-names": ["error", "as-needed"],
+                "no-empty-function": "error",
+
+                "typescript/adjacent-overload-signatures": "error",
+                "typescript/array-type": [
+                    "error",
+                    { "default": "array-simple" }
+                ],
+                "typescript/await-thenable": "error",
+                "typescript/ban-ts-comment": [
+                    "error",
+                    { "minimumDescriptionLength": 10 }
+                ],
+                "typescript/ban-tslint-comment": "error",
+                "typescript/class-literal-property-style": "error",
+                "typescript/consistent-generic-constructors": [
+                    "error",
+                    "constructor"
+                ],
+                "typescript/consistent-indexed-object-style": "error",
+                "typescript/consistent-type-assertions": "error",
+                "typescript/consistent-type-definitions": "error",
+                "typescript/consistent-type-exports": "error",
+                "typescript/consistent-type-imports": [
+                    "error",
+                    {
+                        "prefer": "type-imports",
+                        "fixStyle": "separate-type-imports"
+                    }
+                ],
+                "typescript/default-param-last": "error",
+                "typescript/dot-notation": [
+                    "error",
+                    { "allowPattern": "^[a-z]+(_[a-z]+)+$" }
+                ],
+                "typescript/explicit-module-boundary-types": "error",
+                "typescript/no-array-constructor": "error",
+                "typescript/no-array-delete": "error",
+                "typescript/no-base-to-string": "error",
+                "typescript/no-confusing-non-null-assertion": "error",
+                "typescript/no-confusing-void-expression": "error",
+                "typescript/no-deprecated": "error",
+                "typescript/no-duplicate-enum-values": "error",
+                "typescript/no-duplicate-type-constituents": "error",
+                "typescript/no-dynamic-delete": "error",
+                "typescript/no-empty-object-type": "error",
+                "typescript/no-explicit-any": "error",
+                "typescript/no-extra-non-null-assertion": "error",
+                "typescript/no-extraneous-class": "error",
+                "typescript/no-floating-promises": "error",
+                "typescript/no-for-in-array": "error",
+                "typescript/no-implied-eval": "error",
+                "typescript/no-inferrable-types": "error",
+                "typescript/no-invalid-void-type": "error",
+                "typescript/no-meaningless-void-operator": "error",
+                "typescript/no-misused-new": "error",
+                "typescript/no-misused-promises": "error",
+                "typescript/no-misused-spread": "error",
+                "typescript/no-mixed-enums": "error",
+                "typescript/no-namespace": "error",
+                "typescript/no-non-null-asserted-nullish-coalescing": "error",
+                "typescript/no-non-null-asserted-optional-chain": "error",
+                "typescript/no-non-null-assertion": "error",
+                "typescript/no-redundant-type-constituents": "error",
+                "typescript/no-require-imports": "error",
+                "typescript/no-this-alias": "error",
+                "typescript/no-unnecessary-boolean-literal-compare": "error",
+                "typescript/no-unnecessary-condition": "error",
+                "typescript/no-unnecessary-template-expression": "error",
+                "typescript/no-unnecessary-type-arguments": "error",
+                "typescript/no-unnecessary-type-assertion": "error",
+                "typescript/no-unnecessary-type-constraint": "error",
+                "typescript/no-unnecessary-type-conversion": "error",
+                "typescript/no-unnecessary-type-parameters": "error",
+                "typescript/no-unsafe-argument": "error",
+                "typescript/no-unsafe-assignment": "error",
+                "typescript/no-unsafe-call": "error",
+                "typescript/no-unsafe-declaration-merging": "error",
+                "typescript/no-unsafe-enum-comparison": "error",
+                "typescript/no-unsafe-function-type": "error",
+                "typescript/no-unsafe-member-access": "error",
+                "typescript/no-unsafe-return": "error",
+                "typescript/no-unsafe-unary-minus": "error",
+                "typescript/no-unused-expressions": [
+                    "error",
+                    {
+                        "allowShortCircuit": false,
+                        "allowTaggedTemplates": false,
+                        "allowTernary": false
+                    }
+                ],
+                "typescript/no-unused-vars": [
+                    "error",
+                    {
+                        "args": "all",
+                        "argsIgnorePattern": "^_",
+                        "caughtErrors": "all",
+                        "caughtErrorsIgnorePattern": "^_",
+                        "destructuredArrayIgnorePattern": "^_",
+                        "varsIgnorePattern": "^_"
+                    }
+                ],
+                "typescript/no-useless-constructor": "error",
+                "typescript/no-useless-default-assignment": "error",
+                "typescript/no-wrapper-object-types": "error",
+                "typescript/non-nullable-type-assertion-style": "error",
+                "typescript/prefer-as-const": "error",
+                "typescript/prefer-find": "error",
+                "typescript/prefer-for-of": "error",
+                "typescript/prefer-function-type": "error",
+                "typescript/prefer-includes": "error",
+                "typescript/prefer-literal-enum-member": "error",
+                "typescript/prefer-namespace-keyword": "error",
+                "typescript/prefer-nullish-coalescing": "error",
+                "typescript/prefer-optional-chain": "error",
+                "typescript/prefer-promise-reject-errors": "error",
+                "typescript/prefer-reduce-type-parameter": "error",
+                "typescript/prefer-regexp-exec": "error",
+                "typescript/prefer-return-this-type": "error",
+                "typescript/prefer-string-starts-ends-with": "error",
+                "typescript/related-getter-setter-pairs": "error",
+                "typescript/require-await": "error",
+                "typescript/restrict-plus-operands": "error",
+                "typescript/restrict-template-expressions": [
+                    "error",
+                    { "allowNumber": true }
+                ],
+                "typescript/return-await": [
+                    "error",
+                    "error-handling-correctness-only"
+                ],
+                "typescript/triple-slash-reference": "error",
+                "typescript/unbound-method": [
+                    "error",
+                    { "ignoreStatic": true }
+                ],
+                "typescript/unified-signatures": "error",
+                "typescript/use-unknown-in-catch-callback-variable": "error",
+
+                "typescript/only-throw-error": "off",
+                "typescript/consistent-return": "off",
+                "typescript/no-unnecessary-qualifier": "off",
+                "typescript/no-unsafe-type-assertion": "off",
+                "typescript/prefer-readonly": "off",
+                "typescript/prefer-readonly-parameter-types": "off",
+                "typescript/promise-function-async": "off",
+                "typescript/require-array-sort-compare": "off",
+                "typescript/strict-boolean-expressions": "off",
+                "typescript/strict-void-return": "off",
+                "typescript/switch-exhaustiveness-check": "off",
+
+                "react/rules-of-hooks": "error",
+                "react/only-export-components": [
+                    "error",
+                    { "allowConstantExport": true }
+                ],
+                "react/display-name": "error",
+                "react/no-unescaped-entities": "error",
+                "react/require-render-return": "error",
+                "react/no-unknown-property": "off",
+                "react/forward-ref-uses-ref": "off",
+                "react/iframe-missing-sandbox": "off",
+                "react/jsx-no-script-url": "off",
+                "react/jsx-props-no-spread-multi": "off",
+                "react/no-did-mount-set-state": "off",
+                "react/no-did-update-set-state": "off",
+                "react/no-namespace": "off",
+                "react/no-this-in-sfc": "off",
+                "react/no-unsafe": "off",
+                "react/no-unstable-nested-components": "off",
+                "react/no-will-update-set-state": "off",
+                "react/react-in-jsx-scope": "off",
+                "react/style-prop-object": "off",
+                "react/void-dom-elements-no-children": "off",
+                "react/exhaustive-effect-dependencies": "off",
+                "react/hooks": "off",
+                "react/immutability": "off",
+                "react/memo-dependencies": "off",
+                "react/void-use-memo": "off",
+                "import/default": "off",
+                "import/namespace": "off",
+                "import/no-absolute-path": "off",
+                "import/no-empty-named-blocks": "off",
+                "import/no-named-as-default": "off",
+                "import/no-named-as-default-member": "off",
+                "import/no-self-import": "off",
+                "import/no-unassigned-import": "off",
+                "jsx-a11y/anchor-has-content": "off",
+                "jsx-a11y/anchor-is-valid": "off",
+                "jsx-a11y/aria-activedescendant-has-tabindex": "off",
+                "jsx-a11y/aria-role": "off",
+                "jsx-a11y/autocomplete-valid": "off",
+                "jsx-a11y/click-events-have-key-events": "off",
+                "jsx-a11y/control-has-associated-label": "off",
+                "jsx-a11y/heading-has-content": "off",
+                "jsx-a11y/html-has-lang": "off",
+                "jsx-a11y/iframe-has-title": "off",
+                "jsx-a11y/img-redundant-alt": "off",
+                "jsx-a11y/interactive-supports-focus": "off",
+                "jsx-a11y/label-has-associated-control": "off",
+                "jsx-a11y/lang": "off",
+                "jsx-a11y/media-has-caption": "off",
+                "jsx-a11y/mouse-events-have-key-events": "off",
+                "jsx-a11y/no-access-key": "off",
+                "jsx-a11y/no-aria-hidden-on-focusable": "off",
+                "jsx-a11y/no-autofocus": "off",
+                "jsx-a11y/no-distracting-elements": "off",
+                "jsx-a11y/no-interactive-element-to-noninteractive-role": "off",
+                "jsx-a11y/no-noninteractive-element-interactions": "off",
+                "jsx-a11y/no-noninteractive-element-to-interactive-role": "off",
+                "jsx-a11y/no-noninteractive-tabindex": "off",
+                "jsx-a11y/no-redundant-roles": "off",
+                "jsx-a11y/no-static-element-interactions": "off",
+                "jsx-a11y/prefer-tag-over-role": "off",
+                "jsx-a11y/scope": "off",
+                "jsx-a11y/tabindex-no-positive": "off",
+                "block-scoped-var": "off",
+                "no-caller": "off",
+                "no-eval": "off",
+                "no-extend-native": "off",
+                "no-extra-bind": "off",
+                "no-iterator": "off",
+                "no-new": "off",
+                "no-shadow": "off",
+                "no-unused-vars": "off",
+                "no-unused-expressions": "off",
+                "no-useless-constructor": "off",
+                "no-implied-eval": "off",
+                "no-unassigned-vars": "off",
+                "no-unmodified-loop-condition": "off",
+                "no-unneeded-ternary": "off",
+                "no-useless-concat": "off",
+                "no-useless-rename": "off",
+                "no-with": "off",
+                "preserve-caught-error": "off",
+
+                "import/no-anonymous-default-export": "warn",
+
+                "jsx-a11y/alt-text": "warn",
+                "jsx-a11y/aria-props": "warn",
+                "jsx-a11y/aria-proptypes": "warn",
+                "jsx-a11y/aria-unsupported-elements": "warn",
+                "jsx-a11y/role-has-required-aria-props": "warn",
+                "jsx-a11y/role-supports-aria-props": "warn",
+
+                "rhc/config": "error",
+                "rhc/error-boundaries": "error",
+                "rhc/gating": "error",
+                "rhc/globals": "error",
+                "rhc/immutability": "error",
+                "rhc/incompatible-library": "warn",
+                "rhc/preserve-manual-memoization": "error",
+                "rhc/purity": "error",
+                "rhc/refs": "error",
+                "rhc/set-state-in-effect": "error",
+                "rhc/set-state-in-render": "error",
+                "rhc/static-components": "error",
+                "rhc/unsupported-syntax": "warn",
+                "rhc/use-memo": "error",
+
+                "@stylistic/semi": ["error", "never"],
+                "@stylistic/quotes": ["error", "double"],
+                "@stylistic/max-len": [
+                    "error",
+                    {
+                        "code": 90,
+                        "comments": 150,
+                        "ignoreTrailingComments": true,
+                        "ignoreTemplateLiterals": true,
+                        "ignoreStrings": true,
+                        "ignoreUrls": true
+                    }
+                ],
+                "@stylistic/space-in-parens": ["error", "always"],
+                "@stylistic/list-style": [
+                    "error",
+                    {
+                        "singleLine": { "spacing": "always" },
+                        "overrides": { "()": "off", "<>": "off" }
+                    }
+                ],
+                "@stylistic/computed-property-spacing": [
+                    "error",
+                    "always",
+                    { "enforceForClassMembers": true }
+                ],
+                "@stylistic/no-multi-spaces": [
+                    "error",
+                    {
+                        "exceptions": {
+                            "VariableDeclarator": true,
+                            "Property": true,
+                            "TSPropertySignature": true,
+                            "TSTypeAnnotation": true
+                        }
+                    }
+                ],
+                "@stylistic/key-spacing": [
+                    "error",
+                    {
+                        "align": {
+                            "beforeColon": true,
+                            "afterColon": true,
+                            "on": "colon"
+                        }
+                    }
+                ],
+                "@stylistic/no-trailing-spaces": "error",
+
+                "tsdoc/syntax": "warn",
+
+                "camel/camelcase": [
+                    "error",
+                    {
+                        "ignoreImports": true,
+                        "ignoreDestructuring": true,
+                        "properties": "never",
+                        "allow": ["__"]
+                    }
+                ],
+
+                "house/require-catch-log": [
+                    "error",
+                    { "loggers": ["console"], "allowThrow": true }
+                ]
+            }
+        },
+        {
+            "files": ["testing/**/*.ts"],
+            "rules": {
+                "tsdoc/syntax": "off",
+                "typescript/no-non-null-assertion": "error"
+            }
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    // TypeDoc configuration for @diatia/diet: the data set and the diet
+    // model. The generated HTML goes to docs/api/diet (see the root gen-docs
+    // script and the pre-commit hook).
+    "$schema": "https://typedoc.org/schema.json",
+
+    // Input
+    "tsconfig": "./tsconfig.json",
+    "entryPoints": ["./src/"],
+    "entryPointStrategy": "expand",
+    "exclude": ["**/node_modules/**/*"],
+
+    // Output: API reference only. The package README stays separate and
+    // links here.
+    "readme": "none",
+    "cleanOutputDir": true,
+    "out": "../../docs/api/diet",
+    "githubPages": true,
+
+    // Validation. The shared types are documented in docs/api/shared.
+    "validation": {
+        "notExported": false,
+        "invalidLink": true
+    },
+    "requiredToBeDocumented": [
+        "Enum", "EnumMember", "Function", "Class",
+        "Interface", "Method", "Accessor", "TypeAlias"
+    ],
+
+    // Options
+    "includeVersion": true,
+    "excludeExternals": true,
+    "externalPattern": ["**/node_modules/**/*"],
+    "excludeNotDocumented": false,
+
+    // Navigation
+    "navigation": {
+        "includeCategories": true,
+        "includeGroups": false,
+        "includeFolders": true
+    },
+    "categorizeByGroup": false,
+    "searchInComments": true
+}

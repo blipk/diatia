@@ -1,0 +1,26 @@
+node_modules/
+dist/
+
+# Wrangler local state (wrangler dev)
+.wrangler/
+*.log
+*.tsbuildinfo
+
+.DS_Store
+
+*-prompt.md
+*-prompts.md
+*-prompt.txt
+*-prompts.txt
+
+notes/
+
+# local env overrides (Vite)
+.env*.local
+
+# testing artefacts
+testing/coverage/
+
+# data pipeline downloads and Python caches
+scripts/data/cache/
+__pycache__/

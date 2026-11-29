@@ -1,0 +1,25 @@
+/**
+ * Cloudflare deploy configuration: Diatia is a static site on Workers
+ * static assets. There is no Worker script; Cloudflare serves the files of
+ * the web build directly.
+ *
+ * Build first (`pnpm build`), then deploy (`pnpm deploy:cf`).
+ * See docs/deploy-cloudflare.md.
+ */
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    // The Worker name: the URL is https://diatia.<your-subdomain>.workers.dev.
+    "name": "diatia",
+    // The runtime version. A static site does not depend on it.
+    "compatibility_date": "2026-11-19",
+    "assets": {
+        // The output of `pnpm build` (packages/web, Vite).
+        "directory": "./packages/web/dist",
+        // The app has one page. An unknown path gets a 404, so a missing
+        // script or style file never gets index.html in its place.
+        "not_found_handling": "none"
+    }
+    // To use your own domain, add it in the dashboard (Settings → Domains &
+    // Routes), or add here:
+    // "routes": [ { "pattern": "diet.example.com", "custom_domain": true } ]
+}

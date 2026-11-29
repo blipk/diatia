@@ -1,0 +1,30 @@
+#!/bin/sh
+# Docs-sync pre-commit hook: when staged changes touch package sources (or the
+# TypeDoc configuration), lint the repository, then regenerate the API docs and
+# stage them, so docs/api/ cannot drift from the code in the same commit.
+#
+# Installed by the root package.json "prepare" script, which points git
+# core.hooksPath at .githooks/ on pnpm install (only inside a git repository).
+
+staged=$(git diff --cached --name-only --diff-filter=ACMRD)
+
+echo "$staged" | grep -Eq '^packages/[a-z]+/(src/|typedoc\.json|tsdoc\.json|package\.json)' || exit 0
+
+echo "pre-commit: lintfixing (dprint fmt && oxlint --type-aware --fix) ..."
+lint_out=$(pnpm run lintfix 2>&1)
+if [ $? -ne 0 ]; then
+    echo "$lint_out" >&2
+    echo "pre-commit: oxlint FAILED. Fix the errors above or commit with --no-verify." >&2
+    exit 1
+fi
+
+echo "pre-commit: package sources staged. Regenerating API docs (docs/api/) ..."
+out=$(pnpm gen-docs 2>&1)
+if [ $? -ne 0 ]; then
+    echo "$out" >&2
+    echo "pre-commit: pnpm gen-docs FAILED. Fix the errors above or commit with --no-verify." >&2
+    exit 1
+fi
+
+git add docs/api
+echo "pre-commit: docs/api regenerated and staged."

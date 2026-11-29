@@ -1,0 +1,41 @@
+{
+    "typescript": {
+        "lineWidth": 80,
+        "indentWidth": 4,
+        "quoteStyle": "alwaysDouble",
+        "semicolons": "asi",
+
+        "arguments.spaceAround": true,
+        "parameters.spaceAround": true,
+        "arrayExpression.spaceAround": true,
+        "arrayPattern.spaceAround": true,
+        "tupleType.spaceAround": true,
+        "parenExpression.spaceAround": true,
+        "ifStatement.spaceAround": true,
+        "forStatement.spaceAround": true,
+        "forInStatement.spaceAround": true,
+        "forOfStatement.spaceAround": true,
+        "whileStatement.spaceAround": true,
+        "doWhileStatement.spaceAround": true,
+        "switchStatement.spaceAround": true,
+        "catchClause.spaceAround": true,
+        "objectExpression.spaceSurroundingProperties": true,
+        "objectPattern.spaceSurroundingProperties": true,
+        "typeLiteral.spaceSurroundingProperties": true,
+        "jsxExpressionContainer.spaceSurroundingExpression": true,
+
+        "preferHanging": false,
+        "arguments.preferHanging": "never",
+        "parameters.preferHanging": "never"
+    },
+    "excludes": [
+        "**/node_modules",
+        "**/dist",
+        "docs/**",
+        "packages/diet/src/datasets/generated/**",
+        "scripts/data/cache/**"
+    ],
+    "plugins": [
+        "https://plugins.dprint.dev/typescript-0.101.0.wasm"
+    ]
+}
